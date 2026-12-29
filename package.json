@@ -1,0 +1,17 @@
+{
+  "name": "airwave",
+  "version": "1.0.0",
+  "description": "Transmissão de tela entre amigos, com vídeo direto entre os PCs",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node servidor/iniciar.js",
+    "test": "node --test --test-timeout=20000 \"testes/*.test.js\""
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}

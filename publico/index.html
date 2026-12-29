@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f1f19">
+  <title>Airwave</title>
+  <link rel="icon" href="/icone.svg">
+  <link rel="stylesheet" href="/estilo.css">
+  <script type="module" src="/js/principal.js"></script>
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-tela" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.500 20h7M12 16.500V20"/></symbol>
+    <symbol id="i-trocar" viewBox="0 0 24 24"><path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/></symbol>
+    <symbol id="i-parar" viewBox="0 0 24 24"><rect x="6.500" y="6.500" width="11" height="11" rx="2"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></symbol>
+    <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+    <symbol id="i-cheia" viewBox="0 0 24 24"><path d="M4 9V4.500h4.500M20 9V4.500h-4.500M4 15v4.500h4.500M20 15v4.500h-4.500"/></symbol>
+    <symbol id="i-flutuante" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12.500 12h5.500v3.500h-5.500z"/></symbol>
+    <symbol id="i-destaque" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="10" rx="1.500"/><path d="M4 19h4M10 19h4M16 19h4"/></symbol>
+    <symbol id="i-detalhes" viewBox="0 0 24 24"><path d="M5.500 19v-6M12 19V5M18.500 19v-9"/></symbol>
+    <symbol id="i-convidar" viewBox="0 0 24 24"><circle cx="10" cy="8.500" r="3.500"/><path d="M3.500 19.500c.6-3.400 3.200-5.200 6.500-5.200s5.900 1.800 6.500 5.200M18.500 7.500v6M15.500 10.500h6"/></symbol>
+    <symbol id="i-sair" viewBox="0 0 24 24"><path d="M14 4.500H6.500A1.500 1.500 0 0 0 5 6v12a1.500 1.500 0 0 0 1.500 1.500H14M10.500 12H20M16.500 8.500 20 12l-3.500 3.500"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+    <symbol id="i-onda" viewBox="0 0 24 11" overflow="visible"><path d="M2 7.500c3-5.500 6.500-5.500 10-2s7 3.500 10-2"/></symbol>
+  </svg>
+
+  <!-- Início, entrada e avisos de sala que não existe ou acabou usam a mesma moldura. -->
+  <div class="portal" id="portal" hidden>
+    <main class="portal-corpo">
+      <p class="marca"><svg aria-hidden="true"><use href="#i-onda"/></svg>Airwave</p>
+
+      <section id="inicio" hidden>
+        <h1>Abra a sala e chame seus amigos</h1>
+        <p class="apoio">Você cria a sala, manda o link com a senha e transmite sua tela direto do navegador.</p>
+        <form id="form-criar" class="formulario">
+          <label class="campo">Seu nome
+            <input name="nome" maxlength="24" autocomplete="nickname" required>
+          </label>
+          <label class="campo">Nome da sala
+            <input name="sala" maxlength="40" autocomplete="off" required>
+          </label>
+          <label class="campo">Senha da sala
+            <input name="senha" minlength="4" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="ajuda-senha" required>
+          </label>
+          <p class="ajuda" id="ajuda-senha">De 4 a 64 caracteres. Seus amigos vão digitar essa senha.</p>
+          <p class="erro" role="alert"></p>
+          <button class="botao principal">Criar sala</button>
+        </form>
+        <section id="abertas" class="abertas" hidden>
+          <h2>Salas abertas</h2>
+          <ul></ul>
+        </section>
+      </section>
+
+      <section id="entrada" hidden>
+        <h1>Entrar em <span id="entrada-sala"></span></h1>
+        <p class="apoio" id="entrada-apoio">Digite a senha que veio junto com o link.</p>
+        <form id="form-entrar" class="formulario">
+          <label class="campo">Seu nome
+            <input name="nome" maxlength="24" autocomplete="nickname" required>
+          </label>
+          <label class="campo" id="campo-senha">Senha da sala
+            <input name="senha" type="password" maxlength="64" autocomplete="off" required>
+          </label>
+          <p class="erro" role="alert"></p>
+          <button class="botao principal">Entrar na sala</button>
+        </form>
+      </section>
+
+      <section id="recado" hidden>
+        <h1 id="recado-titulo" tabindex="-1"></h1>
+        <p class="apoio" id="recado-texto"></p>
+      </section>
+    </main>
+    <div class="portal-arte" aria-hidden="true">
+      <div class="tela-acesa"><p id="nome-na-tela"></p><svg><use href="#i-onda"/></svg></div>
+    </div>
+  </div>
+
+  <div class="sala" id="sala" hidden>
+    <header class="topo">
+      <p class="marca"><svg aria-hidden="true"><use href="#i-onda"/></svg>Airwave</p>
+      <h1 id="sala-nome"></h1>
+      <p class="situacao" id="situacao" role="status"></p>
+      <button class="botao" id="botao-convidar" type="button"><svg class="icone" aria-hidden="true"><use href="#i-convidar"/></svg>Convidar</button>
+    </header>
+
+    <main class="palco" id="palco" aria-label="Transmissões">
+      <div class="palco-vazio" id="palco-vazio">
+        <h2 id="vazio-titulo"></h2>
+        <p id="vazio-texto"></p>
+        <button class="botao principal" id="vazio-acao" type="button"></button>
+      </div>
+    </main>
+
+    <aside class="pessoas" aria-labelledby="titulo-pessoas">
+      <h2 id="titulo-pessoas"></h2>
+      <ul id="lista-pessoas"></ul>
+    </aside>
+
+    <footer class="barra">
+      <p class="dica" id="dica" role="status"></p>
+      <div class="barra-grupo" id="barra-parada">
+        <button class="botao principal" id="botao-transmitir" type="button"><svg class="icone" aria-hidden="true"><use href="#i-tela"/></svg>Transmitir tela</button>
+        <p class="ajuda" id="sem-captura" hidden>Neste aparelho dá para assistir. Para transmitir, abra o link no Chrome ou Edge de um computador.</p>
+      </div>
+      <div class="barra-grupo" id="barra-ativa" hidden>
+        <p class="resumo"><span class="selo-vivo">Ao vivo</span><span id="resumo"></span></p>
+        <button class="botao" id="botao-qualidade" type="button"><svg class="icone" aria-hidden="true"><use href="#i-ajustes"/></svg>Qualidade</button>
+        <button class="botao" id="botao-trocar" type="button"><svg class="icone" aria-hidden="true"><use href="#i-trocar"/></svg>Trocar tela</button>
+        <button class="botao perigo" id="botao-parar" type="button"><svg class="icone" aria-hidden="true"><use href="#i-parar"/></svg>Parar</button>
+      </div>
+      <button class="botao discreto" id="botao-sair" type="button"><svg class="icone" aria-hidden="true"><use href="#i-sair"/></svg>Sair da sala</button>
+    </footer>
+  </div>
+
+  <dialog class="dialogo" id="dialogo-qualidade" aria-labelledby="titulo-qualidade">
+    <form id="form-qualidade">
+      <h2 id="titulo-qualidade"></h2>
+      <fieldset class="escolha">
+        <legend>Resolução</legend>
+        <label><input type="radio" name="altura" value="720"><span>720p</span></label>
+        <label><input type="radio" name="altura" value="1080"><span>1080p</span></label>
+        <label><input type="radio" name="altura" value="1440"><span>1440p</span></label>
+        <label><input type="radio" name="altura" value="0"><span>Original</span></label>
+      </fieldset>
+      <fieldset class="escolha">
+        <legend>Quadros por segundo</legend>
+        <label><input type="radio" name="fps" value="15"><span>15</span></label>
+        <label><input type="radio" name="fps" value="30"><span>30</span></label>
+        <label><input type="radio" name="fps" value="60"><span>60</span></label>
+      </fieldset>
+      <fieldset class="escolha">
+        <legend>Se a internet apertar, manter</legend>
+        <label><input type="radio" name="prioridade" value="fluidez"><span>Movimento <small>jogos e vídeos</small></span></label>
+        <label><input type="radio" name="prioridade" value="nitidez"><span>Nitidez <small>textos e código</small></span></label>
+      </fieldset>
+      <fieldset class="escolha" id="escolha-som">
+        <legend>Som</legend>
+        <label><input type="radio" name="som" value="fonte"><span>Da janela ou aba</span></label>
+        <label><input type="radio" name="som" value="sistema"><span>Do computador</span></label>
+        <label><input type="radio" name="som" value="nenhum"><span>Sem som</span></label>
+      </fieldset>
+      <p class="aviso" id="aviso-som" hidden></p>
+      <p class="ajuda" id="estimativa"></p>
+      <div class="acoes">
+        <button class="botao" type="button" data-fechar>Cancelar</button>
+        <button class="botao principal" id="confirmar-qualidade"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialogo" id="dialogo-convite" aria-labelledby="titulo-convite">
+    <h2 id="titulo-convite">Convidar amigos</h2>
+    <p class="aviso" id="convite-aviso" role="status" hidden></p>
+    <div id="convite-dados" hidden>
+      <label class="campo">Link da sala <input id="convite-link" readonly></label>
+      <p class="convite-senha" id="convite-senha" hidden>Senha <strong></strong></p>
+      <p class="ajuda" id="convite-ajuda" hidden>O link muda sempre que o Airwave é fechado e aberto de novo.</p>
+    </div>
+    <div class="acoes">
+      <button class="botao" type="button" data-fechar>Fechar</button>
+      <button class="botao" type="button" id="convite-novo" hidden>Criar outro link</button>
+      <button class="botao" type="button" id="copiar-link" hidden>Copiar só o link</button>
+      <button class="botao principal" type="button" id="copiar-convite" hidden>Copiar link e senha</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialogo" id="dialogo-fim" aria-labelledby="fim-titulo">
+    <h2 id="fim-titulo">Você saiu da sala</h2>
+    <p id="fim-texto"></p>
+    <div class="acoes"><button class="botao principal" type="button" id="fim-acao">Entrar de novo</button></div>
+  </dialog>
+
+  <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+  <noscript><p class="apoio">O Airwave precisa de JavaScript ligado para funcionar.</p></noscript>
+</body>
+</html>

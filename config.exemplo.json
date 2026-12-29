@@ -1,0 +1,9 @@
+{
+  "porta": 4470,
+  "maxEspectadores": 5,
+  "turnCloudflare": {
+    "idChave": "",
+    "token": ""
+  },
+  "servidoresIce": []
+}
